@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+        <style>
+        body {
+        
+        font-family: Arial, sans-serif;
+        
+        background: #f2f4f7;
+        
+        }
+        
+        .container {
+        
+        width: 600px;
+        
+        margin: 60px auto;
+        
+        padding: 20px;
+        
+        background: crimson;
+        
+        border-radius: 8px;
+        
+        text-align: center;
+        
+        }
+        
+        button {
+        
+        padding: 10px 15px;
+        
+        background: #4CAF50;
+        
+        color: white;
+        
+        border: none;
+        
+        border-radius: 5px;
+        
+        cursor: pointer;
+        
+        }
+        
+        button:hover {
+        
+        background: #45a049;
+        
+        }
+        
+        .user {
+        
+        background: blue;
+        
+        margin: 10px;
+        
+        padding: 8px;
+        
+        border-radius: 5px;
+        
+        }
+        
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h2>User directory</h2>
+            <button onclick="loadUsers()">Load Users</button>
+            <div id="output"></div>
+        </div>
+
+        <script>
+
+
+            // Step 1: JSON data (like API response)
+
+            const usersJSON = [
+
+                { "name": "Ben", "age": 12 },
+
+                { "name": "Alice", "age": 15 },
+
+                { "name": "Kirti", "age": 10 }
+
+            ];
+
+            // Step 2: Function returning a Promise
+
+            function fetchUsers() {
+
+                return new Promise((resolve, reject) => {
+
+                    setTimeout(() => {
+
+                        resolve(usersJSON); // success
+
+                    }, 2000); // simulate network delay
+
+                });
+
+            }
+
+            // Step 3: async/await function
+
+            async function loadUsers() {
+
+                const output = document.getElementById("output");
+
+                output.innerHTML = "⏳ Loading users...";
+
+                try {
+
+                    const users = await fetchUsers(); // wait for Promise
+
+                    output.innerHTML = "";
+
+                    users.forEach(user => {
+
+                        output.innerHTML += `
+        
+        <div class="user">
+        
+        <strong>Name:</strong> ${user.name} <br>
+        
+        <strong>Age:</strong> ${user.age}
+        
+        </div>
+        
+        `;
+
+                    });
+
+                } catch (error) {
+
+                    output.innerHTML = "❌ Failed to load users";
+
+                }
+
+            }
+
+        </script>
+</html>
